@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintCraft Studio - Premium 3D Printing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">PrintCraft Studio</h1>
+                <p class="hero-tagline">From Idea to Reality</p>
+                <p class="hero-subtitle">Premium 3D printing studio</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Upload Model</a>
+                    <a href="#contact" class="btn btn-secondary">Get a Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY SECTION -->
+    <section class="technology">
+        <div class="container">
+            <h2 class="section-title fade-in">Technology</h2>
+            <div class="tech-grid">
+                <div class="tech-card fade-in fade-in-delay-1">
+                    <div class="tech-icon">FDM</div>
+                    <h3 class="tech-title">FDM Printing</h3>
+                    <p class="tech-description">High-quality fused deposition modeling with Bambu Lab and FlashForge printers</p>
+                </div>
+                <div class="tech-card fade-in fade-in-delay-2">
+                    <div class="tech-icon">SLA</div>
+                    <h3 class="tech-title">SLA Resin</h3>
+                    <p class="tech-description">Precision resin printing with Anycubic and Elegoo technology</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title fade-in">Services</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in fade-in-delay-1">
+                    <h3 class="service-title">Prototyping</h3>
+                    <p class="service-description">Rapid prototyping for product development and testing</p>
+                </div>
+                <div class="service-card fade-in fade-in-delay-2">
+                    <h3 class="service-title">Functional Parts</h3>
+                    <p class="service-description">Durable mechanical components for real-world applications</p>
+                </div>
+                <div class="service-card fade-in fade-in-delay-3">
+                    <h3 class="service-title">Custom Figurines</h3>
+                    <p class="service-description">Personalized collectibles and character models</p>
+                </div>
+                <div class="service-card fade-in fade-in-delay-4">
+                    <h3 class="service-title">Engineering Models</h3>
+                    <p class="service-description">Precise technical models for engineering projects</p>
+                </div>
+                <div class="service-card fade-in">
+                    <h3 class="service-title">Small Batch Production</h3>
+                    <p class="service-description">Efficient short-run manufacturing for your needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICE CALCULATOR SECTION -->
+    <section class="calculator">
+        <div class="container">
+            <h2 class="section-title fade-in">Price Calculator</h2>
+            <div class="calculator-container fade-in">
+                <!-- Upload State -->
+                <div class="calculator-upload" id="calculatorUpload">
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <h3 class="upload-title">Drop your 3D model here</h3>
+                        <p class="upload-subtitle">.STL, .OBJ, .3MF files supported</p>
+                        <button class="btn btn-primary" id="uploadBtn">Upload Model</button>
+                        <input type="file" id="fileInput" accept=".stl,.obj,.3mf" hidden>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="calculator-loading hidden" id="calculatorLoading">
+                    <div class="loading-content">
+                        <div class="loading-spinner"></div>
+                        <p class="loading-text" id="loadingText">Uploading...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result State -->
+                <div class="calculator-result hidden" id="calculatorResult">
+                    <!-- File Preview Card -->
+                    <div class="file-preview hidden" id="filePreview">
+                        <div class="file-preview-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <div class="file-preview-info">
+                            <div class="file-preview-name" id="previewFileName">model.stl</div>
+                            <div class="file-preview-size" id="previewFileSize">2.4 MB</div>
+                        </div>
+                    </div>
+
+                    <!-- Model Detected State -->
+                    <div class="model-detected hidden" id="modelDetected">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span class="model-detected-text">3D model detected successfully</span>
+                    </div>
+
+                    <!-- Model Insights -->
+                    <div class="model-insights hidden" id="modelInsights">
+                        <div class="insights-header">
+                            <h4 class="insights-title">Model Insights</h4>
+                        </div>
+                        <div class="insights-grid">
+                            <div class="insight-item">
+                                <span class="insight-label">Volume</span>
+                                <span class="insight-value" id="insightVolume">-- cm³</span>
+                            </div>
+                            <div class="insight-item">
+                                <span class="insight-label">Polygons</span>
+                                <span class="insight-value" id="insightPolygons">--</span>
+                            </div>
+                            <div class="insight-item">
+                                <span class="insight-label">Dimensions</span>
+                                <span class="insight-value" id="insightDimensions">-- × -- × -- mm</span>
+                            </div>
+                            <div class="insight-item">
+                                <span class="insight-label">Surface Area</span>
+                                <span class="insight-value" id="insightSurface">-- mm²</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-header">
+                        <div class="result-file">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            <span id="fileName">model.stl</span>
+                        </div>
+                        <button class="btn-reset" id="resetBtn">Upload New</button>
+                    </div>
+
+                    <!-- Technology Selector -->
+                    <div class="technology-selector">
+                        <label class="result-label">Technology</label>
+                        <div class="tech-toggle">
+                            <button class="tech-toggle-btn active" data-tech="fdm">FDM</button>
+                            <button class="tech-toggle-btn" data-tech="sla">SLA</button>
+                        </div>
+                    </div>
+
+                    <!-- Material Selector -->
+                    <div class="material-section">
+                        <label class="result-label">Material</label>
+                        <div class="material-options" id="materialOptions">
+                            <!-- FDM Materials -->
+                            <div class="material-group" id="fdmMaterials">
+                                <button class="material-option active" data-material="pla" data-cost="0.12">
+                                    <span class="material-name">PLA</span>
+                                    <span class="material-desc">Cheap, prototypes</span>
+                                    <span class="material-price">$0.12/cm³</span>
+                                </button>
+                                <button class="material-option" data-material="petg" data-cost="0.18">
+                                    <span class="material-name">PETG</span>
+                                    <span class="material-desc">Strong parts</span>
+                                    <span class="material-price">$0.18/cm³</span>
+                                </button>
+                                <button class="material-option" data-material="abs" data-cost="0.20">
+                                    <span class="material-name">ABS</span>
+                                    <span class="material-desc">Engineering parts</span>
+                                    <span class="material-price">$0.20/cm³</span>
+                                </button>
+                            </div>
+                            <!-- SLA Materials -->
+                            <div class="material-group hidden" id="slaMaterials">
+                                <button class="material-option" data-material="standard" data-cost="0.25">
+                                    <span class="material-name">Standard Resin</span>
+                                    <span class="material-desc">General use</span>
+                                    <span class="material-price">$0.25/cm³</span>
+                                </button>
+                                <button class="material-option" data-material="tough" data-cost="0.35">
+                                    <span class="material-name">Tough Resin</span>
+                                    <span class="material-desc">Durable parts</span>
+                                    <span class="material-price">$0.35/cm³</span>
+                                </button>
+                                <button class="material-option" data-material="detail" data-cost="0.40">
+                                    <span class="material-name">High Detail Resin</span>
+                                    <span class="material-desc">Miniatures</span>
+                                    <span class="material-price">$0.40/cm³</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quality Selector -->
+                    <div class="quality-section">
+                        <label class="result-label">Quality</label>
+                        <div class="quality-selector">
+                            <input type="range" id="qualitySlider" min="1" max="3" value="2" class="quality-slider">
+                            <div class="quality-labels">
+                                <span>Low</span>
+                                <span class="active">Medium</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Card -->
+                    <div class="price-card">
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span class="price-row-label">Base Price</span>
+                                <span class="price-row-value" id="basePrice">$0.00</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-row-label">Complexity Factor</span>
+                                <span class="price-row-value" id="complexityFactor">1.0x</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-row-label">Quality Multiplier</span>
+                                <span class="price-row-value" id="qualityMultiplier">1.0x</span>
+                            </div>
+                        </div>
+                        <div class="price-total">
+                            <span class="price-total-label">Estimated Price</span>
+                            <span class="price-total-value" id="priceValue">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" id="orderBtn">Order Print</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery">
+        <div class="container">
+            <h2 class="section-title fade-in">Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in fade-in-delay-1">
+                    <img src="assets/fa2d00b1833cd49892ed77aadecefc4c.jpg" alt="3D Print 1">
+                </div>
+                <div class="gallery-item fade-in fade-in-delay-2">
+                    <img src="assets/180e197518e13dae1cd1bd5ac3cda684.jpg" alt="3D Print 2">
+                </div>
+                <div class="gallery-item fade-in fade-in-delay-3">
+                    <img src="assets/d3aa8151b342fc8a568c35fbfee34dab.jpg" alt="3D Print 3">
+                </div>
+                <div class="gallery-item fade-in fade-in-delay-4">
+                    <img src="assets/df666bfffb922abcb3f329fe4dd25cdb.jpg" alt="3D Print 4">
+                </div>
+                <div class="gallery-item fade-in fade-in-delay-5">
+                    <img src="assets/84b59b7a3865b39181faa1af9ec249d5.jpg" alt="3D Print 5">
+                </div>
+                <div class="gallery-item fade-in fade-in-delay-6">
+                    <img src="assets/af24cab96bace8af212d9f45de35d679.jpg" alt="3D Print 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA SECTION -->
+    <section class="final-cta" id="contact">
+        <div class="container">
+            <div class="cta-content fade-in">
+                <h2 class="cta-title">Have an idea? We'll print it.</h2>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary">Upload File</a>
+                    <a href="#" class="btn btn-secondary">Contact Us</a>
+                </div>
+                <div class="contact-info">
+                    <a href="mailto:hello@printcraft.studio" class="contact-link">hello@printcraft.studio</a>
+                    <a href="https://t.me/printcraft" class="contact-link">@printcraft</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
